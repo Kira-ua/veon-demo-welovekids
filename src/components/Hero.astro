@@ -1,0 +1,127 @@
+---
+import { asset } from "../data/asset";
+import Heart from "./Heart.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+const main = phones[0];
+---
+<section id="hero" class="hero" data-rec="W-UX-R001,G-R005,S-R010" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-title" class="hero__h1" data-rec="W-SEO-R004"><span class="formula">We <span class="visually-hidden">Love</span><Heart class="formula__heart" /> Kids<span class="formula__eq"> <span class="visually-hidden">—</span></span></span> <span class="hero__line">приватний садок у Львові для дітей від 1,5 до 6 років</span></h1>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary btn--nowrap hero__cta" href="#ekskursiia">Записатися на екскурсію</a>
+        <a class="link-arrow hero__loc" href="#lokatsii">Обрати локацію</a>
+        <a class="hero__phone num" href={main.href}><Icon name="phone" /><span>{main.label}</span></a>
+      </div>
+
+      <dl class="hero__facts">
+        <div><dt>5 адрес</dt><dd>у Львові та Сокільниках</dd></div>
+        <div><dt class="num">8:30–19:00</dt><dd>повний день</dd></div>
+        <div><dt class="num">400 $ на місяць</dt><dd>харчування окремо</dd></div>
+      </dl>
+    </div>
+
+    <figure class="hero__photo" data-rec="W-SP-R001,W-SP-R002">
+      <img
+        src={asset("img/sokilnyky.webp")}
+        srcset={`${asset("img/sokilnyky-320.webp")} 320w, ${asset("img/sokilnyky.webp")} 448w`}
+        sizes="(min-width: 900px) 44vw, 100vw"
+        width="448" height="560"
+        alt="Будинок садка We Love Kids у Сокільниках на вулиці Шептицького, 2, з подвір'ям"
+        fetchpriority="high" decoding="async"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-6) 0; }
+  .hero__grid {
+    display: grid; gap: var(--s-8) 0;
+    grid-template-columns: var(--space) minmax(0, 1fr) var(--space);
+  }
+  .hero__text { grid-column: 2; display: flex; flex-direction: column; }
+  .hero__photo { grid-column: 1 / -1; }
+
+  /* H1 = формула + продовження */
+  .hero__h1 { font-weight: 700; letter-spacing: var(--track-head); text-wrap: initial; }
+  .formula {
+    display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap;
+    font-size: clamp(2.55rem, 13.6vw, 3.5rem); line-height: 1; letter-spacing: -0.035em;
+    margin-bottom: var(--s-4);
+  }
+  .formula :global(.formula__heart) {
+    width: .86em; height: auto; margin-inline: .2em .14em; color: var(--color-accent); flex: none;
+    transform-origin: 50% 60%;
+    animation: heartbeat 700ms var(--ease-out) 300ms 1 both;
+  }
+  .formula__eq { color: var(--color-accent); }
+  .formula__eq::after { content: "="; content: "=" / ""; margin-left: .22em; }
+  .hero__line { display: block; font-size: var(--fs-display-s); line-height: 1.08; max-width: 18ch; text-wrap: balance; }
+
+  .hero__actions { display: grid; gap: var(--s-2); margin-top: var(--s-6); }
+  .hero__cta { min-height: 52px; width: 100%; font-size: 1.1875rem; }
+  .hero__loc { justify-self: start; }
+  .hero__phone { display: none; }
+
+  .hero__facts { display: grid; gap: var(--s-3); margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--color-raised); }
+  .hero__facts div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .hero__facts dt { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: var(--track-head); }
+  .hero__facts dt { white-space: nowrap; }
+  .hero__facts dd { color: var(--color-muted); font-size: 1.1875rem; }
+
+  .hero__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 62%; }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  @media (min-width: 600px) and (max-width: 899px) {
+    .hero__cta { width: auto; justify-self: start; }
+    .hero__actions { grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--s-6); }
+    .hero__facts { grid-template-columns: repeat(3, 1fr); }
+    .hero__facts div { flex-direction: column; }
+    .formula { font-size: clamp(3.5rem, 11vw, 5.5rem); }
+    .hero__photo { grid-column: 2 / -1; }
+    .hero__photo img { border-radius: var(--radius-photo) 0 0 var(--radius-photo); }
+  }
+
+  @media (min-width: 900px) {
+    .hero { padding: 0; }
+    .hero__grid {
+      grid-template-columns: minmax(var(--space), 1fr) minmax(0, calc(var(--container) * 7 / 12)) minmax(0, calc(var(--container) * 5 / 12)) minmax(var(--space), 1fr);
+      column-gap: 0;
+      min-height: calc(100svh - var(--header-h));
+    }
+    .hero__text { grid-column: 2; align-self: center; padding: var(--s-12) var(--s-12) var(--s-12) 0; }
+    .formula { font-size: clamp(4.5rem, 8.1vw, 8.5rem); margin-bottom: var(--s-6); margin-left: -.04em; }
+    .hero__line { max-width: 17ch; }
+    .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-8); margin-top: var(--s-12); }
+    .hero__cta { width: auto; padding-inline: var(--s-8); }
+    .hero__phone { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); font-weight: 700; text-decoration: none; }
+    .hero__phone:hover span { text-decoration: underline; text-underline-offset: 4px; }
+    .hero__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8); margin-top: var(--s-12); padding-top: var(--s-8); }
+    .hero__facts div { flex-direction: column; }
+    .hero__facts dt { font-size: var(--fs-title); }
+    .hero__photo { grid-column: 3 / -1; position: relative; }
+    .hero__photo img {
+      height: 100%; min-height: 560px; max-height: 900px; aspect-ratio: auto;
+      border-radius: var(--radius-photo) 0 0 var(--radius-photo); object-position: 50% 50%;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1199px) {
+    .hero__facts { gap: var(--s-4); }
+    .hero__facts dt { font-size: 1.125rem; }
+  }
+  @media (min-width: 1600px) {
+    .hero__photo img { border-radius: var(--radius-photo); }
+    .hero__photo { padding-right: var(--space); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .formula :global(.formula__heart) { animation: none; }
+  }
+</style>

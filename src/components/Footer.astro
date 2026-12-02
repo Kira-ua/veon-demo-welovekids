@@ -1,0 +1,76 @@
+---
+import { asset } from "../data/asset";
+import FutureLink from "./FutureLink.astro";
+import { locations, phones, email, socials } from "../data/site";
+const groups = [
+  { title: "Львів", items: locations.filter((l) => l.group === "Львів") },
+  { title: "Сокільники", items: locations.filter((l) => l.group === "Сокільники") },
+];
+const year = 2026;
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="footer__logo" href="#hero" aria-label="We Love Kids, на початок сторінки"><img src={asset("img/logo.webp")} width="214" height="99" alt="" loading="lazy" /></a>
+      <p>Мережа приватних садків для дітей від 1,5 до 6 років.</p>
+      <p class="footer__hours num">8:30–19:00</p>
+    </div>
+    {groups.map((g) => (
+      <div class="footer__col">
+        <h2 class="footer__title">{g.title}</h2>
+        <ul class="footer__addr">
+          {g.items.map((l) => (
+            <li>
+              <span>вул. {l.street}{l.landmark ? ` (${l.landmark})` : ""}</span>
+              <a href={l.map} aria-label={`Маршрут: ${l.street}`}>Маршрут</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <div class="footer__col">
+      <h2 class="footer__title">Контакти</h2>
+      <p class="footer__links">
+        {phones.map((p, i) => <Fragment>{i > 0 && <span class="visually-hidden">; </span>}<a class="num" href={p.href}>{p.label}</a></Fragment>)}
+        <a href={email.href}>{email.label}</a>
+      </p>
+      <p class="footer__social" data-rec="S-R009">
+        {socials.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label}</a>)}
+      </p>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <p>© {year} We Love Kids</p>
+    <p class="footer__future">
+      <FutureLink note="Розділ у розробці">Фотогалерея</FutureLink>
+      <FutureLink note="Розділ у розробці">Контакти</FutureLink>
+      <FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-raised); padding-block: var(--s-16) var(--s-8); font-size: 1.0625rem; }
+  .footer__grid { display: grid; gap: var(--s-8) var(--gutter); }
+  .footer__logo { display: inline-block; border-radius: var(--radius-chip); }
+  .footer__logo img { width: 120px; }
+  .footer__brand p { margin-top: var(--s-3); color: var(--color-muted); max-width: 30ch; }
+  .footer__brand .footer__hours { color: var(--color-text); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-title); letter-spacing: var(--track-head); }
+  .footer__title { font-size: 1.25rem; margin-bottom: var(--s-3); }
+  .footer__addr li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s-3); padding-block: var(--s-2); border-bottom: 1px solid var(--color-bg); }
+  .footer__addr a, .footer__links a, .footer__social a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
+  .footer__addr a:hover, .footer__links a:hover, .footer__social a:hover { text-decoration-thickness: 2.5px; }
+  .footer__links { display: grid; justify-items: start; }
+  .footer__links a { overflow-wrap: anywhere; }
+  .footer__social { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); margin-top: var(--s-3); }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-12); padding-top: var(--s-6); border-top: 1px solid var(--color-bg); color: var(--color-muted); font-size: var(--fs-small); }
+  .footer__future { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); color: var(--color-text); }
+
+  @media (min-width: 900px) {
+    .footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .footer__brand { grid-column: 1 / 4; }
+    .footer__col:nth-of-type(2) { grid-column: 4 / 8; }
+    .footer__col:nth-of-type(3) { grid-column: 8 / 10; }
+    .footer__col:nth-of-type(4) { grid-column: 10 / -1; }
+  }
+</style>

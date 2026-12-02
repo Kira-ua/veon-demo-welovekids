@@ -1,0 +1,48 @@
+---
+import H2 from "./H2.astro";
+import FutureLink from "./FutureLink.astro";
+const facts = [
+  "Закрита територія з постійним відеонаглядом",
+  "Ліцензована пожежна система, садок внесено в реєстр з питань пожежної безпеки",
+  "Гострі кути під силіконовими накладками, розетки закриті заглушками",
+  "Сходи з поручнями, кожна сходинка з килимовим покриттям",
+  "Майданчики обгороджені й закриваються ззовні",
+];
+---
+<section id="bezpeka" class="safety" data-rec="W-UX-R011" aria-labelledby="bezpeka-title">
+  <div class="container safety__grid">
+    <div class="safety__claim">
+      <H2 id="bezpeka-title">Власне укриття на кожній локації</H2>
+      <p class="safety__statement">Зі спальними місцями, водою, їжею і засобами гігієни.</p>
+      <p class="safety__intro">Після оповіщення тривоги діти опиняються в укритті за лічені хвилини. Ми розуміємо, чого вартує віддати свого маленького дослідника в чужі руки, тому робимо все, щоб батьки почувалися спокійними.</p>
+      <p class="safety__more"><FutureLink note="Розділ у розробці">Фото укриттів</FutureLink></p>
+    </div>
+    <ul class="safety__list" aria-label="Що ще зроблено для безпеки">
+      {facts.map((f) => <li>{f}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .safety { padding-block: 0; }
+  .safety__grid { display: grid; gap: var(--s-12) var(--gutter); }
+  .safety__statement { margin-top: var(--s-6); font-family: var(--font-display); font-weight: 700; font-size: var(--fs-display-s); line-height: 1.12; letter-spacing: var(--track-head); max-width: 22ch; text-wrap: balance; }
+  .safety__intro { margin-top: var(--s-6); color: var(--color-muted); max-width: 46ch; }
+  .safety__more { margin-top: var(--s-4); }
+  .safety__list { counter-reset: f; border-top: 2px solid var(--color-text); }
+  .safety__list li {
+    counter-increment: f; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: var(--s-3);
+    padding-block: var(--s-4); border-bottom: 1px solid var(--color-raised);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-title); line-height: 1.4; letter-spacing: var(--track-head);
+  }
+  .safety__list li::before { content: counter(f, decimal-leading-zero); font-family: var(--font-body); font-size: var(--fs-small); color: var(--color-muted); letter-spacing: 0; padding-top: .3em; font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 900px) {
+    .safety__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .safety__grid { align-items: stretch; }
+    .safety__claim { grid-column: 1 / 7; display: flex; flex-direction: column; }
+    .safety__more { margin-top: auto; padding-top: var(--s-6); }
+    .safety__list { grid-column: 8 / -1; margin-top: var(--s-4); }
+    .safety__list li { padding-block: var(--s-6); }
+  }
+</style>

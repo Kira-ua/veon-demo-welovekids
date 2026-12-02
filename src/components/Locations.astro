@@ -1,0 +1,179 @@
+---
+import H2 from "./H2.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { locations } from "../data/site";
+---
+<section id="lokatsii" class="locs on-field" data-rec="W-UX-R004,M-R004" aria-labelledby="lokatsii-title">
+  <div class="container locs__grid">
+    <div class="locs__head">
+      <H2 id="lokatsii-title">П'ять адрес у Львові та Сокільниках</H2>
+      <p class="locs__lead">Набір відкрито на трьох локаціях: Зелена, Козика і Сокільники. Оберіть адресу поруч, подивіться маршрут і запишіться на екскурсію саме туди.</p>
+    </div>
+
+    <ol class="locs__list" data-locs data-rec="W-UX-R005">
+      {locations.map((l, i) => (
+        <li class:list={["loc", { "is-active": i === 0 }]} data-loc={l.id}>
+          <h3 class="loc__title">
+            <button class="loc__btn" type="button" data-loc-btn aria-controls={`loc-panel-${l.id}`}>
+              {l.street}
+              <Icon name="chevron" size={24} class="loc__chev" />
+            </button>
+          </h3>
+          <span class="loc__city">{l.city === "Сокільники" ? "с. Сокільники" : "Львів"}</span>
+          <span class:list={["chip", l.open ? "chip--open" : "chip--ask"]}>{l.open ? "Відкрито набір" : "Про місця уточнюйте"}</span>
+          <div class="loc__panel" id={`loc-panel-${l.id}`}>
+            <div class="loc__media">
+              {l.photo ? (
+                <img src={l.photo.src} srcset={l.photo.srcset} sizes="100vw" width={l.photo.w} height={l.photo.h} alt={l.photo.alt} loading="lazy" decoding="async" />
+              ) : (
+                <div class="ph ph--wide" role="img" aria-label={`Фото локації ${l.street} буде додано`}>
+                  <span class="ph__addr">{l.street}</span><span class="ph__note">Фото клієнта</span>
+                </div>
+              )}
+            </div>
+            {l.landmark && <p class="loc__landmark">{l.landmark}</p>}
+            <div class="loc__actions">
+              <a class="btn btn--line-field" href={l.book} aria-label={`Записатися на екскурсію: ${l.street}, через WhatsApp`}><Icon name="whatsapp" />Записатися сюди</a>
+              <a class="link-arrow loc__route" href={l.map} data-rec="W-SP-R005" aria-label={`Маршрут: ${l.street}, відкриється карта`}><Icon name="route" />Маршрут</a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="locs__stage" data-loc-stage aria-live="polite">
+      {locations.map((l, i) => (
+        <figure class:list={["stage__item", { "is-active": i === 0 }]} data-stage={l.id}>
+          {l.photo ? (
+            <img src={l.photo.src} srcset={l.photo.srcset} sizes="36vw" width={l.photo.w} height={l.photo.h} alt={l.photo.alt} loading="lazy" decoding="async" />
+          ) : (
+            <div class="ph" role="img" aria-label={`Фото локації ${l.street} буде додано`}>
+              <span class="ph__addr">{l.street}</span><span class="ph__note">Фото клієнта</span>
+            </div>
+          )}
+          <figcaption>{l.city === "Сокільники" ? "с. Сокільники, вул. " : "Львів, вул. "}{l.street}{l.landmark ? `, ${l.landmark}` : ""}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <p class="locs__more"><FutureLink note="Розділ у розробці">Усі локації детально</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .locs { background: var(--color-field); color: var(--color-on-field); padding-block: var(--section-y-field); }
+  .locs__grid { display: grid; gap: var(--s-8) var(--gutter); }
+  .locs__lead { margin-top: var(--s-4); color: var(--color-on-field-muted); font-size: var(--fs-lead); max-width: 46ch; }
+
+  .loc { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "city chip" "panel panel"; align-items: center; gap: var(--s-1) var(--s-3); padding-block: var(--s-4); border-top: 1px solid color-mix(in srgb, var(--color-on-field-muted) 45%, transparent); position: relative; }
+  .loc:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-on-field-muted) 45%, transparent); }
+  .loc__title { font-size: 1.5rem; line-height: 1.1; text-wrap: balance; }
+  .loc__btn {
+    all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s-2);
+    width: 100%; min-height: var(--tap); cursor: pointer; border-radius: var(--radius-chip);
+  }
+  .loc__btn:focus-visible { outline: 2px solid var(--color-status); outline-offset: 4px; }
+  .loc__btn { font-family: var(--font-display); font-weight: 700; letter-spacing: var(--track-head); }
+  .loc__title { grid-area: title; }
+  .chip { grid-area: chip; justify-self: end; }
+  .loc__city { grid-area: city; font-size: var(--fs-small); color: var(--color-on-field-muted); }
+  .loc__btn :global(.loc__chev) { grid-column: 2; transition: transform var(--dur-swap) var(--ease-out); display: none; }
+
+  .chip { display: inline-flex; align-items: center; min-height: 32px; padding: var(--s-1) var(--s-3); border-radius: var(--radius-chip); font-size: var(--fs-small); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+  .chip--open { background: var(--color-status); color: var(--color-text); }
+  .chip--ask { border: var(--border) solid var(--color-on-field-muted); color: var(--color-on-field); }
+
+  .loc__panel { grid-area: panel; display: grid; gap: var(--s-3); margin-top: var(--s-3); }
+  .loc__landmark { color: var(--color-on-field-muted); }
+  .loc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6); }
+  .loc__route { color: var(--color-on-field); }
+  .loc__media img, .loc__media .ph { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-photo); }
+
+  /* Заглушка без фото: типографська композиція */
+  .ph {
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4);
+    padding: var(--s-6); background: var(--color-on-field); color: var(--color-field); border-radius: var(--radius-photo);
+    aspect-ratio: 4 / 5;
+  }
+  .ph__addr { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem); line-height: 1.02; letter-spacing: var(--track-head); text-wrap: balance; }
+  .ph__note { font-size: var(--fs-small); color: var(--color-muted); font-weight: 700; }
+
+  .locs__stage { display: none; }
+  .locs__more { color: var(--color-on-field); }
+
+  /* Телефон: список-розгортання, відкрита одна адреса (лише коли працює JS) */
+  @media (max-width: 899px) {
+    :global(.js) .loc__btn :global(.loc__chev) { display: block; }
+    :global(.js) .loc.is-active .loc__btn :global(.loc__chev) { transform: rotate(180deg); }
+    :global(.js) .loc:not(.is-active) .loc__panel { display: none; }
+    .loc.is-active .loc__panel { animation: panel-in var(--dur-swap) var(--ease-out); }
+    .loc__actions .btn { flex: 1 1 auto; }
+  }
+
+  @media (min-width: 900px) {
+    .locs__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .locs__head { grid-column: 1 / 8; }
+    .locs__list { grid-column: 1 / 8; grid-row: 2; }
+    .locs__stage { display: grid; grid-column: 9 / -1; grid-row: 1 / span 3; position: sticky; top: calc(var(--header-h) + var(--s-8)); }
+    .locs__more { grid-column: 1 / 8; grid-row: 3; }
+    .loc { grid-template-areas: "title chip" "city chip" "panel panel"; padding-block: var(--s-6); padding-left: var(--s-6); }
+    .loc::before {
+      content: ""; position: absolute; left: 0; top: var(--s-6); bottom: var(--s-6); width: 4px; border-radius: 2px;
+      background: var(--color-status); transform: scaleY(0); transform-origin: top; transition: transform var(--dur-swap) var(--ease-out);
+    }
+    .loc.is-active::before { transform: scaleY(1); }
+    .loc__title { font-size: clamp(1.75rem, .9rem + 1.6vw, 2.5rem); text-wrap: balance; }
+    .loc__btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .loc__media { display: none; }
+    .loc__panel { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .loc__panel:not(:has(.loc__landmark)) .loc__actions { grid-column: 1 / -1; }
+    .stage__item { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity var(--dur-swap) var(--ease-out), visibility 0s linear var(--dur-swap); }
+    .stage__item.is-active { opacity: 1; visibility: visible; transition: opacity var(--dur-swap) var(--ease-out), visibility 0s; }
+    .stage__item img, .stage__item .ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-photo); }
+    .stage__item figcaption { margin-top: var(--s-3); color: var(--color-on-field-muted); font-size: var(--fs-small); }
+  }
+  @keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .loc.is-active .loc__panel { animation: none; }
+  }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>("[data-locs]");
+  const stage = document.querySelector<HTMLElement>("[data-loc-stage]");
+  if (list && stage) {
+    const items = Array.from(list.querySelectorAll<HTMLLIElement>("[data-loc]"));
+    const figures = Array.from(stage.querySelectorAll<HTMLElement>("[data-stage]"));
+    const mq = window.matchMedia("(min-width: 900px)");
+    let active = 0;
+    const render = () => {
+      items.forEach((li, i) => {
+        const on = i === active;
+        li.classList.toggle("is-active", on);
+        const btn = li.querySelector<HTMLButtonElement>("[data-loc-btn]");
+        if (!btn) return;
+        if (mq.matches) {
+          btn.removeAttribute("aria-expanded");
+          btn.setAttribute("aria-pressed", String(on));
+          btn.setAttribute("aria-controls", "loc-stage");
+        } else {
+          btn.removeAttribute("aria-pressed");
+          btn.setAttribute("aria-expanded", String(on));
+          btn.setAttribute("aria-controls", `loc-panel-${li.dataset.loc}`);
+        }
+      });
+      figures.forEach((f, i) => f.classList.toggle("is-active", i === active));
+    };
+    stage.id = "loc-stage";
+    items.forEach((li, i) => {
+      li.querySelector("[data-loc-btn]")?.addEventListener("click", () => {
+        // On the phone a second tap closes the open address; one stays open on desktop.
+        active = !mq.matches && active === i ? -1 : i;
+        render();
+      });
+    });
+    mq.addEventListener("change", () => { if (active < 0) active = 0; render(); });
+    render();
+  }
+</script>

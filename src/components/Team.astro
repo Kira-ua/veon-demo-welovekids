@@ -1,0 +1,61 @@
+---
+import H2 from "./H2.astro";
+import FutureLink from "./FutureLink.astro";
+import Heart from "./Heart.astro";
+import { team } from "../data/site";
+---
+<section id="komanda" class="team" aria-labelledby="komanda-title">
+  <div class="container">
+    <div class="team__head">
+      <H2 id="komanda-title">Хто буде з вашою дитиною</H2>
+      <p class="team__lead">Вихователі We Love Kids щодня проводять заняття з дітьми. Познайомитися з ними можна на екскурсії.</p>
+    </div>
+  </div>
+  <div class="team__rail" tabindex="0" role="region" aria-label="Вихователі, стрічку можна гортати">
+    <ul class="team__list">
+      {team.map((p) => (
+        <li class="person">
+          {p.photo ? (
+            <img src={p.photo} width="240" height="300" loading="lazy" decoding="async" alt={`${p.name}, вихователь We Love Kids`} />
+          ) : (
+            <div class="person__ph" role="img" aria-label={`Фото: ${p.name}, буде додано`}>
+              <span class="person__mark" aria-hidden="true"><Heart class="person__heart" /><span class="person__eq"></span></span>
+              <span class="person__note">Фото клієнта</span>
+            </div>
+          )}
+          <h3>{p.name}</h3>
+          <p>вихователь</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="container">
+    <p class="team__more"><FutureLink note="Розділ у розробці">Уся команда</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .team { background: var(--color-raised); padding-block: var(--section-y); }
+  .team__lead { margin-top: var(--s-4); color: var(--color-muted); max-width: 48ch; }
+  .team__rail { margin-top: var(--s-8); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--space); overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .team__rail:focus-visible { outline-offset: -2px; }
+  .team__list { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; gap: var(--s-4); padding-inline: var(--space); padding-bottom: var(--s-4); width: max-content; min-width: 100%; }
+  .team__list { grid-auto-columns: min(74vw, 300px); }
+  .person { scroll-snap-align: start; }
+  .person img, .person__ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-photo); }
+  .person__ph { display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-6); background: var(--color-field); color: var(--color-on-field); }
+  .person__mark { display: flex; align-items: center; gap: var(--s-3); }
+  .person__mark :global(.person__heart) { width: 56px; color: var(--color-on-field-muted); }
+  .person__eq { display: block; width: 40px; height: 24px; background: linear-gradient(var(--color-on-field-muted) 0 0) top / 100% 6px no-repeat, linear-gradient(var(--color-on-field-muted) 0 0) bottom / 100% 6px no-repeat; border-radius: 2px; }
+  .person__note { font-size: var(--fs-small); font-weight: 700; color: var(--color-on-field); }
+  .person h3 { margin-top: var(--s-3); font-size: var(--fs-title); line-height: 1.1; }
+  .person p { color: var(--color-muted); font-size: var(--fs-small); }
+  .team__more { margin-top: var(--s-6); }
+
+  @media (min-width: 900px) {
+    .team__rail { overflow: visible; margin-top: var(--s-12); }
+    .team__list { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; padding: 0; min-width: 0; grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-12) var(--gutter); }
+    .person:nth-child(even) { transform: translateY(var(--s-12)); }
+    .team__more { margin-top: var(--s-16); }
+  }
+</style>

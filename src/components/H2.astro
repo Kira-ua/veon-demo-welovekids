@@ -1,0 +1,6 @@
+---
+// Section heading with the pink «=» on the margin (signature, concept.md §5). The mark is aria-hidden.
+interface Props { id?: string; class?: string; }
+const { id, class: cls } = Astro.props;
+---
+<h2 id={id} class:list={["h2", cls]}><span class="eq" aria-hidden="true" data-reveal></span><slot /></h2>

@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+---
+<div class="bar" data-bar data-rec="W-UX-R002">
+  <a class="btn btn--primary bar__book" href="#ekskursiia">Записатися на екскурсію</a>
+  <a class="btn btn--ghost bar__call" href={phones[0].href}><Icon name="phone" />Подзвонити</a>
+</div>
+
+<style>
+  .bar { display: none; }
+  @media (max-width: 899px) {
+    :global(:root) { --bar-h: 72px; }
+    .bar {
+      display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s-2);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: var(--bar-h);
+      padding: var(--s-3) var(--space); padding-bottom: max(var(--s-3), env(safe-area-inset-bottom));
+      background: var(--color-bg); border-top: 1px solid var(--color-raised);
+      transition: transform 250ms var(--ease-out), visibility 0s;
+    }
+    .bar .btn { min-height: var(--tap); padding-inline: var(--s-3); font-size: 1rem; }
+    :global(.js) .bar:not(.is-shown), :global(.js.menu-open) .bar { transform: translateY(110%); visibility: hidden; transition: transform 250ms var(--ease-out), visibility 0s linear 250ms; }
+  }
+  @media (max-width: 359px) {
+    .bar .btn { font-size: .9375rem; }
+  }
+</style>
+
+<script>
+  // The bar appears after the first screen; until then the hero CTA and the header phone are on screen.
+  const bar = document.querySelector<HTMLElement>("[data-bar]");
+  const hero = document.getElementById("hero");
+  if (bar && hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle("is-shown", !e.isIntersecting), { threshold: 0, rootMargin: "-40% 0px 0px 0px" }).observe(hero);
+  } else if (bar) {
+    bar.classList.add("is-shown");
+  }
+</script>

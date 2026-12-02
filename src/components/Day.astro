@@ -1,0 +1,60 @@
+---
+import { asset } from "../data/asset";
+import H2 from "./H2.astro";
+import FutureLink from "./FutureLink.astro";
+const lessons = [
+  { t: "Англійська з Brighter English", d: "Курс Super Safari від Cambridge: діти вчать мову через пісні, історії, ігри та рух." },
+  { t: "Інтерактивні столи INTBOARD", d: "Мультимедійний комплекс із сенсорною панеллю й аудіосистемою, з екологічно чистих матеріалів." },
+  { t: "Музика зі студією ТЕМПО", d: "Пробуємо різні музичні інструменти, щоб зрозуміти, який саме подобається малюку." },
+  { t: "Розвиваючі заняття з вихователями", d: "Щодня: дрібна моторика, мовлення, творчість, лего-конструювання, математика, фінансова грамотність, читання і письмо." },
+];
+---
+<section id="den" class="day" aria-labelledby="den-title">
+  <div class="container">
+    <div class="day__head">
+      <H2 id="den-title">Що дитина робить з 8:30 до 19:00</H2>
+      <p class="day__groups">Три групи за віком: ясельна <span class="nowrap">1,5–3 роки</span>, середня <span class="nowrap">3–4 роки</span>, старша <span class="nowrap">4–6 років</span>.</p>
+    </div>
+    <div class="day__grid">
+      <figure class="day__photo">
+        <img src={asset("img/zaniattia-globus.webp")} width="424" height="283" loading="lazy" decoding="async" alt="Діти разом із вихователькою розглядають глобус на занятті" data-rec="W-SP-R009" />
+      </figure>
+      <ul class="day__list">
+        {lessons.map((l) => <li><h3>{l.t}</h3><p>{l.d}</p></li>)}
+      </ul>
+    </div>
+    <p class="day__more"><FutureLink note="Розділ у розробці">Уся програма</FutureLink><FutureLink note="Розділ у розробці">Меню на тиждень</FutureLink></p>
+  </div>
+  <div class="day__kitchen on-field">
+    <div class="container day__kitchen-inner">
+      <p class="day__quote">Ми не працюємо з кейтерингами.</p>
+      <p class="day__quote-sub">Здорове і смачне 5-разове харчування для дітей повністю забезпечує наша кухня.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .day { padding-top: var(--section-y); }
+  .day__groups { margin-top: var(--s-4); font-size: var(--fs-lead); max-width: 48ch; }
+  .day__grid { display: grid; gap: var(--s-8) var(--gutter); margin-top: var(--s-12); }
+  .day__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-photo); }
+  .day__list { display: grid; gap: var(--s-6); }
+  .day__list h3 { font-size: var(--fs-title); line-height: 1.15; }
+  .day__list p { margin-top: var(--s-2); color: var(--color-muted); max-width: 44ch; }
+  .day__more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-8); margin-top: var(--s-8); }
+  .day__kitchen { margin-top: var(--section-y-field); background: var(--color-field); color: var(--color-on-field); padding-block: var(--s-16); }
+  .day__quote { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1.2rem + 3.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+  .day__quote-sub { margin-top: var(--s-4); color: var(--color-on-field-muted); font-size: var(--fs-lead); max-width: 40ch; }
+
+  @media (min-width: 900px) {
+    .day__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+    .day__photo { grid-column: 1 / 7; position: sticky; top: calc(var(--header-h) + var(--s-8)); }
+    .day__list { grid-column: 8 / -1; gap: var(--s-8); }
+    .day__list li { padding-bottom: var(--s-8); border-bottom: 1px solid var(--color-raised); }
+    .day__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .day__kitchen { padding-block: var(--s-24); }
+    .day__kitchen-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .day__quote { grid-column: 1 / 9; }
+    .day__quote-sub { grid-column: 9 / -1; margin: 0; }
+  }
+</style>

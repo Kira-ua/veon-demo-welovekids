@@ -1,0 +1,31 @@
+---
+// We Love Kids: homepage from design/concept.md (sections: hero, lokatsii, tsiny, bezpeka, den, komanda, ekskursiia).
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Locations from "../components/Locations.astro";
+import Prices from "../components/Prices.astro";
+import Safety from "../components/Safety.astro";
+import Day from "../components/Day.astro";
+import Team from "../components/Team.astro";
+import Excursion from "../components/Excursion.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+---
+<Base
+  lang="uk"
+  title="Приватний садок у Львові для дітей 1,5–6 років | We Love Kids"
+  description="Мережа садків We Love Kids: 5 адрес у Львові та Сокільниках, повний день 8:30–19:00, власні укриття, англійська. Запишіться на екскурсію."
+  ogImage="img/og.jpg"
+>
+  <Header slot="header" />
+  <Hero />
+  <Locations />
+  <Prices />
+  <Safety />
+  <Day />
+  <Team />
+  <Excursion />
+  <Footer slot="footer" />
+  <BottomBar slot="footer" />
+</Base>

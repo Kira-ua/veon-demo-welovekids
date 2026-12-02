@@ -1,0 +1,101 @@
+---
+import { asset } from "../data/asset";
+import Icon from "./Icon.astro";
+import { nav, phones, messengers, email } from "../data/site";
+const main = phones[0];
+---
+<header class="site-header" data-header data-rec="W-UX-R002">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="#hero" aria-label="We Love Kids, на початок сторінки">
+      <img src={asset("img/logo.webp")} width="214" height="99" alt="" />
+    </a>
+    <nav class="site-header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={main.href}>
+        <Icon name="phone" />
+        <span class="site-header__phone-text num">{main.label}</span>
+        <span class="visually-hidden site-header__phone-sr">Подзвонити {main.label}</span>
+      </a>
+      <a class="btn btn--primary btn--nowrap site-header__cta" href="#ekskursiia"><span class="cta-long">Записатися на екскурсію</span><span class="cta-short" aria-hidden="true">Записатися</span></a>
+      <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+        <Icon name="menu" size={24} class="i-open" /><Icon name="close" size={24} class="i-close" />
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Розділи сторінки (меню)">
+      <ul class="mobile-menu__nav">
+        {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mobile-menu__contacts">
+      <p class="mobile-menu__label">Записатися на екскурсію</p>
+      <ul class="mobile-menu__channels">
+        {phones.map((p) => <li><a href={p.href}><Icon name="phone" /><span class="num">{p.label}</span><span class="visually-hidden">;</span></a></li>)}
+        {messengers.map((m) => <li><a href={m.href}><Icon name={m.icon} /><span>{m.label}</span></a></li>)}
+        <li><a href={email.href}><Icon name="mail" /><span>E-mail</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid transparent; transition: border-color var(--dur-fast) var(--ease-out); }
+  .site-header.is-scrolled { border-bottom-color: var(--color-raised); }
+  .site-header__inner { display: flex; align-items: center; gap: var(--s-6); height: var(--header-h); }
+  .site-header__logo { display: block; flex: none; border-radius: var(--radius-chip); }
+  .site-header__logo img { width: 96px; height: auto; }
+  .site-header__nav { margin-left: auto; }
+  .site-header__nav ul { display: flex; gap: clamp(var(--s-4), 1.6vw, var(--s-8)); }
+  .site-header__nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-size: 1.0625rem; text-decoration: none; position: relative; }
+  .site-header__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out); }
+  .site-header__nav a:hover::after { transform: scaleX(1); }
+  .site-header__actions { display: flex; align-items: center; gap: var(--s-4); }
+  .site-header__phone { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); min-width: var(--tap); justify-content: center; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .site-header__phone:hover .site-header__phone-text { text-decoration: underline; text-underline-offset: 4px; }
+  .site-header__phone-sr { display: none; }
+  .site-header__cta { min-height: 48px; padding-inline: var(--s-6); white-space: nowrap; }
+  .cta-short { display: none; }
+  .site-header__burger { display: none; }
+  .mobile-menu { display: none; }
+
+  @media (max-width: 1199px) {
+    .site-header__phone-text { display: none; }
+    .site-header__phone-sr { display: inline; }
+    .cta-long { display: none; }
+    .cta-short { display: inline; }
+  }
+  @media (max-width: 899px) {
+    .site-header__inner { gap: var(--s-2); }
+    .site-header__logo img { width: 84px; }
+    .site-header__nav, .site-header__cta { display: none; }
+    .site-header__actions { margin-left: auto; gap: var(--s-1); }
+    .site-header__phone { color: var(--color-text); border-radius: var(--radius); }
+    .site-header__phone :global(svg) { width: 24px; height: 24px; }
+    :global(.js) .site-header__burger {
+      display: inline-flex; align-items: center; justify-content: center; width: var(--tap); height: var(--tap);
+      background: none; border: 0; border-radius: var(--radius); cursor: pointer; color: var(--color-text);
+    }
+    .site-header__burger :global(.i-close) { display: none; }
+    .site-header__burger[aria-expanded="true"] :global(.i-open) { display: none; }
+    .site-header__burger[aria-expanded="true"] :global(.i-close) { display: block; }
+    .mobile-menu:not([hidden]) {
+      display: block; position: fixed; inset: var(--header-h) 0 0 0; background: var(--color-bg);
+      overflow-y: auto; padding: var(--s-6) var(--space) var(--s-12); border-top: 1px solid var(--color-raised);
+    }
+    .mobile-menu__nav a { display: flex; align-items: center; min-height: 56px; font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; letter-spacing: var(--track-head); text-decoration: none; border-bottom: 1px solid var(--color-raised); }
+    .mobile-menu__contacts { margin-top: var(--s-8); }
+    .mobile-menu__label { font-weight: 700; color: var(--color-muted); margin-bottom: var(--s-3); }
+    .mobile-menu__channels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+    .mobile-menu__channels a { display: flex; align-items: center; gap: var(--s-2); min-height: var(--tap); padding: var(--s-2) var(--s-3); border: var(--border) solid var(--color-text); border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+    .mobile-menu__channels a:hover { background: var(--color-text); color: var(--color-bg); }
+  }
+  @media (max-width: 359px) {
+    .mobile-menu__channels { grid-template-columns: 1fr; }
+  }
+</style>

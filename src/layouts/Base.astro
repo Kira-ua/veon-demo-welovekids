@@ -1,0 +1,65 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import rubikCyr from "../assets/fonts/rubik-cyrillic-700-normal.woff2?url";
+import { asset } from "../data/asset";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; ogImage?: string; }
+const { lang, title, description, canonical, ogImage } = Astro.props;
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "We Love Kids",
+      description: "Мережа приватних дитячих садків у Львові та Сокільниках для дітей від 1,5 до 6 років",
+      email: "welovekids.lviv@gmail.com",
+      telephone: ["+380981188111", "+380672704572"],
+      sameAs: [
+        "https://www.instagram.com/we_love_kids_lviv/",
+        "https://www.facebook.com/WeLoveKIDSLviv",
+        "https://www.youtube.com/channel/UCMN2EYJkqlNFzSAz8q6HgRA",
+        "https://t.me/we_love_kids",
+      ],
+    },
+    { "@type": "WebSite", name: "We Love Kids", inLanguage: "uk" },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" data-rec="W-UX-R009" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={asset(ogImage)} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    <meta name="theme-color" content="#FBF6F7" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={asset("img/logo.webp")} type="image/webp" />
+    <link rel="preload" href={rubikCyr} as="font" type="font/woff2" crossorigin data-rec="W-SP-R008" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
+    <style is:global>
+      /* No horizontal scroll at any width; clip keeps the sticky header working. */
+      html { overflow-x: clip; }
+      body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main" data-rec="W-UX-R013"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/header.ts"></script>
+  </body>
+</html>

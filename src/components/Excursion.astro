@@ -1,0 +1,60 @@
+---
+import Heart from "./Heart.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, messengers, email } from "../data/site";
+---
+<section id="ekskursiia" class="exc on-field" aria-labelledby="ekskursiia-title">
+  <div class="container exc__grid">
+    <div class="exc__head">
+      <h2 id="ekskursiia-title" class="exc__formula"><span class="exc__brand">We <span class="visually-hidden">Love</span><Heart class="exc__heart" /> Kids<span class="exc__eq"> <span class="visually-hidden">—</span></span></span> <span class="exc__line">прийти й подивитися</span></h2>
+      <p class="exc__lead">Перш ніж записати дитину в групу, ви можете познайомитися з садком, його умовами та атмосферою. Напишіть або подзвоніть, і ми домовимося про час екскурсії.</p>
+    </div>
+    <ul class="exc__channels" aria-label="Канали для запису на екскурсію">
+      {phones.map((p) => (
+        <li><a class="channel channel--call" href={p.href}><Icon name="phone" size={22} /><span class="channel__label">Подзвонити</span><span class="channel__value num">{p.label}</span></a></li>
+      ))}
+      {messengers.map((m) => (
+        <li><a class="channel" href={m.href}><Icon name={m.icon} size={22} /><span class="channel__label">{m.label}</span>{(m.icon === "viber" || m.icon === "whatsapp") && <span class="channel__value num">098 118 81 11</span>}</a></li>
+      ))}
+      <li><a class="channel" href={email.href}><Icon name="mail" size={22} /><span class="channel__label">E-mail</span><span class="channel__value">{email.label}</span></a></li>
+    </ul>
+    <p class="exc__future"><FutureLink note="Розділ у розробці">Онлайн-запис з'явиться в повній версії сайту</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .exc { background: var(--color-field); color: var(--color-on-field); padding-block: var(--section-y); }
+  .exc__grid { display: grid; gap: var(--s-12) var(--gutter); }
+  .exc__formula { font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5.5rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .exc__brand { display: inline-flex; align-items: center; white-space: nowrap; }
+  .exc__formula :global(.exc__heart) { width: .82em; margin-inline: .18em .12em; color: var(--color-accent); flex: none; }
+  .exc__eq::after { content: "="; content: "=" / ""; margin-left: .2em; color: var(--color-on-field); }
+  .exc__line { display: block; }
+  .exc__lead { margin-top: var(--s-6); font-size: var(--fs-lead); color: var(--color-on-field-muted); max-width: 48ch; }
+
+  .exc__channels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: var(--s-3); }
+  .channel {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--s-3);
+    min-height: 64px; height: 100%; padding: var(--s-3) var(--s-4); border-radius: var(--radius);
+    background: var(--color-bg); color: var(--color-text); text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .channel :global(svg) { grid-row: 1 / span 2; }
+  .channel:hover { background: var(--color-raised); }
+  .channel:active { transform: translateY(1px); }
+  .channel__label { font-weight: 700; font-size: 1.125rem; line-height: 1.2; }
+  .channel__value { grid-column: 2; font-size: var(--fs-small); color: var(--color-muted); overflow-wrap: anywhere; line-height: 1.3; }
+  .exc__future { color: var(--color-on-field); }
+
+  @media (min-width: 900px) {
+    .exc__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .exc__head { grid-column: 1 / -1; }
+    .exc__lead { max-width: 56ch; }
+    .exc__channels { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .exc__future { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .channel:active { transform: none; }
+  }
+</style>
